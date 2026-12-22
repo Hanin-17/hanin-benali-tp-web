@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pierre - Feuille - Ciseaux</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Pierre - Feuille - Ciseaux</h1>
+        <p>Affrontez l'ordinateur !</p>
+        <nav>
+            <a href="../index.html">Retour à l'accueil</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="scores">
+            <h2>Scores</h2>
+            <p>Joueur : <span id="score-joueur">0</span></p>
+            <p>Ordinateur : <span id="score-ordi">0</span></p>
+        </section>
+
+        <section class="choix">
+            <h2>Faites votre choix</h2>
+            <button type="button" id="btn-pierre" class="btn-choix">Pierre</button>
+            <button type="button" id="btn-feuille" class="btn-choix">Feuille</button>
+            <button type="button" id="btn-ciseaux" class="btn-choix">Ciseaux</button>
+        </section>
+
+        <section class="resultat">
+            <h2>Résultat</h2>
+            <p id="detail-choix">Choisissez une option pour commencer.</p>
+            <p id="message-resultat"></p>
+        </section>
+
+        <div class="actions">
+            <button type="button" id="btn-rejouer">Rejouer / Réinitialiser</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>TP Programmation Web - ESEN La Manouba</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
