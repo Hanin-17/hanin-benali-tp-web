@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV &amp; Portfolio — Hanin Ben Ali</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur nav-conteneur">
+      <a class="btn-retour" href="../index.html">← Accueil des TP</a>
+
+      <button
+        type="button"
+        id="btn-menu"
+        class="btn-menu"
+        aria-expanded="false"
+        aria-controls="menu-nav"
+      >
+        Menu
+      </button>
+
+      <nav id="menu-nav" class="menu-nav" aria-label="Navigation du CV">
+        <a href="#profil">Profil</a>
+        <a href="#experience">Expérience</a>
+        <a href="#formation">Formation</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="conteneur hero">
+    <img src="images/photo.jpg" alt="Portrait de Hanin Ben Ali" class="photo-profil">      <div class="hero-texte">
+        <p class="hero-badge">Objectif : Consultante Fonctionnelle ERP Finance</p>
+        <h1>Hanin Ben Ali</h1>
+        <p class="hero-sous-titre">
+          Étudiante en 2ᵉ année de Licence Informatique de gestion — ESEN La Manouba (2025–2028)
+        </p>
+        <p class="hero-dispo">À la recherche d'un stage d'été en ERP, finance ou systèmes d'information</p>
+        <div class="actions-hero">
+          <a class="btn-principal" href="#projets">Voir mes projets</a>
+          <button type="button" id="btn-imprimer" class="btn-contour">
+            Imprimer / PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteneur contenu-principal">
+    <!-- Profil -->
+    <section id="profil" class="bloc-section" aria-labelledby="titre-profil">
+      <h2 id="titre-profil">Profil professionnel</h2>
+      <p class="texte-profil">
+        Étudiante en 2ᵉ année de Licence en Informatique de gestion à l'École
+        Supérieure d'Économie Numérique (ESEN La Manouba), avec de solides bases
+        en bases de données relationnelles (SQL / Oracle SQL), en algorithmique,
+        en programmation (C, C++, Java) et en développement web (HTML5, CSS3, JavaScript).
+      </p>
+      <p class="texte-profil">
+        Forte d'une expérience internationale au Sri Lanka avec AIESEC et engagée
+        dans la vie associative, je prépare un projet professionnel tourné vers le
+        métier de <strong>consultante fonctionnelle ERP Finance</strong> à dimension
+        internationale, avec pour objectif à moyen terme d'évoluer vers cheffe de projet ERP.
+      </p>
+    </section>
+
+    <!-- Expérience internationale -->
+    <section id="experience" class="bloc-section" aria-labelledby="titre-experience">
+      <h2 id="titre-experience">Expérience internationale</h2>
+      <article class="etape-chrono carte-experience">
+        <p class="periode">Été 2026</p>
+        <div class="details-etape">
+          <h3>Stage Skills Up — AIESEC</h3>
+          <p class="etablissement">Horizon Campus &amp; University of Moratuwa — Sri Lanka</p>
+          <ul class="liste-missions">
+            <li>Enseignement des fondamentaux du langage <strong>C++</strong> à des étudiants internationaux.</li>
+            <li>Collaboration administrative : immersion dans la gestion et l'organisation universitaire.</li>
+            <li>Participation active aux ateliers et workshops organisés à Horizon Campus.</li>
+            <li>Représentation de la Tunisie lors du <strong>Global Village 2026</strong> à l'University of Moratuwa (partage culturel et culinaire).</li>
+            <li>Travail quotidien en anglais au sein d'une équipe multiculturelle.</li>
+          </ul>
+          <ul class="puces-tags tags-experience" aria-label="Compétences développées durant le stage">
+            <li>Adaptabilité interculturelle</li>
+            <li>Pédagogie</li>
+            <li>Anglais en contexte pro</li>
+            <li>Travail en équipe multiculturelle</li>
+            <li>Autonomie</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Formation -->
+    <section id="formation" class="bloc-section" aria-labelledby="titre-formation">
+      <h2 id="titre-formation">Formation</h2>
+      <ol class="chronologie">
+        <li class="etape-chrono">
+          <p class="periode">2025 – 2028</p>
+          <div class="details-etape">
+            <h3>Licence en Informatique de gestion (2ᵉ année en cours)</h3>
+            <p class="etablissement">École Supérieure d'Économie Numérique (ESEN) — La Manouba</p>
+            <p>
+              Bases de données relationnelles (SQL, clés primaires/étrangères),
+              algorithmique et programmation (C, C++, Java), développement web
+              (HTML5, CSS3, JavaScript) et fondamentaux de la gestion d'entreprise.
+            </p>
+          </div>
+        </li>
+        <li class="etape-chrono">
+          <p class="periode">2025</p>
+          <div class="details-etape">
+            <h3>Baccalauréat Économie et Gestion — Mention Bien</h3>
+            <p class="etablissement">Chebba, Tunisie</p>
+            <p>Économie, gestion, notions de comptabilité et études de cas d'entreprise.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Certifications & Vie associative -->
+    <section id="certifications" class="bloc-section" aria-labelledby="titre-certifications">
+      <h2 id="titre-certifications">Certifications &amp; vie associative</h2>
+      <div class="grille-double">
+        <article class="carte-competence">
+          <h3>Certifications</h3>
+          <ul class="liste-certifs">
+            <li>
+              <strong>DataCamp — Introduction to Oracle SQL</strong>
+              <span>Requêtes SQL, jointures, filtres et manipulation de données.</span>
+            </li>
+            <li>
+              <strong>INJAZ Tunisia — Innovation Camp</strong>
+              <span>Démarche de projet, innovation, travail d'équipe et présentation (pitch).</span>
+            </li>
+            <li>
+              <strong>AIESEC Sri Lanka — Skills Up</strong>
+              <span>Compétences transversales, communication et ouverture interculturelle.</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="carte-competence">
+          <h3>Vie associative</h3>
+          <ul class="liste-certifs">
+            <li>
+              <strong>Microsoft Club — ESEN</strong>
+              <span>Membre active</span>
+            </li>
+            <li>
+              <strong>Green ESEN</strong>
+              <span>Membre active</span>
+            </li>
+            <li>
+              <strong>Association des Fans de Chebba</strong>
+              <span>Membre active</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Compétences & langues -->
+    <section id="competences" class="bloc-section" aria-labelledby="titre-competences">
+      <h2 id="titre-competences">Compétences &amp; langues</h2>
+
+      <div class="grille-double">
+        <article class="carte-competence">
+          <h3>Compétences techniques</h3>
+          <ul class="puces-tags">
+            <li>SQL &amp; Oracle SQL</li>
+            <li>Bases de données relationnelles</li>
+            <li>C / C++ / Java</li>
+            <li>Algorithmique</li>
+            <li>HTML5 / CSS3 / JavaScript</li>
+            <li>Microsoft Excel (bases)</li>
+            <li>Microsoft Word</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
+
+          <h3 class="sous-titre-carte">Compétences fonctionnelles</h3>
+          <ul class="puces-tags">
+            <li>Économie &amp; gestion</li>
+            <li>Notions de comptabilité</li>
+            <li>Fonctionnement de l'entreprise</li>
+          </ul>
+        </article>
+
+        <article class="carte-competence">
+          <h3>Savoir-être &amp; profil</h3>
+          <ul class="puces-tags">
+            <li>Organisation</li>
+            <li>Esprit d'analyse</li>
+            <li>Communication &amp; aisance orale</li>
+            <li>Prise d'initiative</li>
+            <li>Travail d'équipe</li>
+            <li>Gestion du temps</li>
+            <li>Adaptabilité</li>
+            <li>Ouverture internationale</li>
+          </ul>
+          <p class="note-profil-perso">
+            <strong>Profil 16Personalities :</strong> ENTJ-A (rationnelle, organisée et orientée résultats).
+          </p>
+
+          <h3 class="sous-titre-carte">Langues</h3>
+          <ul class="liste-langues-pro">
+            <li><span>Arabe</span><span class="badge-niveau">Langue maternelle</span></li>
+            <li><span>Français</span><span class="badge-niveau">B2</span></li>
+            <li><span>Anglais</span><span class="badge-niveau">B2</span></li>
+            <li><span>Allemand</span><span class="badge-niveau">A1</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Feuille de route ERP Finance -->
+    <section id="feuille-de-route" class="bloc-section bloc-roadmap" aria-labelledby="titre-roadmap">
+      <h2 id="titre-roadmap">Feuille de route ERP Finance (2026–2027)</h2>
+      <p class="intro-section">
+        Axes de progression issus de mon Projet Professionnel Personnel (PPP — ESEN, encadré par Mme Afef Herelli) :
+      </p>
+      <div class="grille-roadmap">
+        <article class="carte-roadmap">
+          <p class="statut-etape statut-encours">Déc. 2026 • En cours</p>
+          <h3>Fondamentaux &amp; données</h3>
+          <p>Renforcement en comptabilité générale et analytique, SQL intermédiaire et Excel avancé (tableaux croisés dynamiques).</p>
+        </article>
+
+        <article class="carte-roadmap">
+          <p class="statut-etape">Fév. 2027</p>
+          <h3>Odoo &amp; BPMN</h3>
+          <p>Projet pratique sur Odoo Comptabilité (facturation, rapprochement bancaire) et modélisation de 3 processus métier en BPMN.</p>
+        </article>
+
+        <article class="carte-roadmap">
+          <p class="statut-etape">Mars 2027</p>
+          <h3>SAP FI/CO &amp; réseau</h3>
+          <p>Introduction à SAP FI/CO, enrichissement de mon profil LinkedIn et échanges avec des professionnels ERP.</p>
+        </article>
+
+        <article class="carte-roadmap">
+          <p class="statut-etape">Avr. 2027</p>
+          <h3>Stage &amp; anglais pro</h3>
+          <p>Perfectionnement de l'anglais professionnel et recherche active d'un stage en ERP / finance (Tunisie ou international).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Portfolio / Projets Web -->
+    <section id="projets" class="bloc-section" aria-labelledby="titre-projets">
+      <div class="entete-section-projets">
+        <h2 id="titre-projets">Mes mini-projets Web</h2>
+        <div class="filtres-projets" role="group" aria-label="Filtrer les projets par catégorie">
+          <button type="button" class="btn-filtre-projet actif" data-categorie="tous" aria-pressed="true">Tous</button>
+          <button type="button" class="btn-filtre-projet" data-categorie="jeu" aria-pressed="false">Jeu</button>
+          <button type="button" class="btn-filtre-projet" data-categorie="outil" aria-pressed="false">Outil</button>
+          <button type="button" class="btn-filtre-projet" data-categorie="productivite" aria-pressed="false">Productivité</button>
+        </div>
+      </div>
+
+      <div class="grille-projets">
+        <article class="carte-projet" data-categorie="jeu">
+          <span class="etiquette-projet">Jeu</span>
+          <h3>Pierre-Feuille-Ciseaux</h3>
+          <p>Jeu interactif contre l'ordinateur avec gestion des scores, logique conditionnelle et mise en page responsive.</p>
+          <p class="tech-projet">HTML5 • CSS3 • JavaScript</p>
+          <a class="btn-ouvrir" href="../pierre-feuille-ciseaux/index.html">Ouvrir le projet →</a>
+        </article>
+
+        <article class="carte-projet" data-categorie="outil">
+          <span class="etiquette-projet">Outil</span>
+          <h3>Convertisseur d'unités</h3>
+          <p>Application de conversion (longueur, masse, température) gérant la saisie décimale à virgule et les validations.</p>
+          <p class="tech-projet">HTML5 • CSS3 • JavaScript</p>
+          <a class="btn-ouvrir" href="../convertisseur/index.html">Ouvrir le projet →</a>
+        </article>
+
+        <article class="carte-projet" data-categorie="productivite">
+          <span class="etiquette-projet">Productivité</span>
+          <h3>To-Do List de la semaine</h3>
+          <p>Planning hebdomadaire avec objectif quotidien, tâches par jour, filtres, citations encourageantes et sauvegarde locale.</p>
+          <p class="tech-projet">HTML5 • CSS3 • JS • localStorage</p>
+          <a class="btn-ouvrir" href="../todo-list/index.html">Ouvrir le projet →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="bloc-section" aria-labelledby="titre-contact">
+      <h2 id="titre-contact">Contact</h2>
+
+      <div class="grille-contact">
+        <div class="infos-contact">
+          <ul class="liste-coordonnees">
+            <li>
+              <strong>Email :</strong>
+              <a href="mailto:hanin.benali@esen.tn">hanin.benali@esen.tn</a>
+            </li>
+            <li>
+              <strong>Téléphone :</strong>
+              <span>Disponible sur demande</span>
+            </li>
+            <li>
+              <strong>Localisation :</strong>
+              <span>Chebba, Mahdia, Tunisie</span>
+            </li>
+            <li>
+              <strong>LinkedIn :</strong>
+              <a
+                href="https://www.linkedin.com/in/hanin-ben-ali-b3bbb23bb"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                linkedin.com/in/hanin-ben-ali-b3bbb23bb
+              </a>
+            </li>
+            <li>
+              <strong>GitHub :</strong>
+              <a
+                href="https://github.com/Hanin-17"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                github.com/Hanin-17
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <form id="form-contact" class="form-contact" novalidate>
+          <h3>Envoyer un message</h3>
+
+          <div class="champ-groupe">
+            <label for="contact-nom">Nom complet</label>
+            <input type="text" id="contact-nom" name="nom" autocomplete="name" placeholder="Ex. : Amira Ben Salah" required>
+            <p id="erreur-nom" class="erreur-champ" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="champ-groupe">
+            <label for="contact-email">Adresse email</label>
+            <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="Ex. : nom@exemple.com" required>
+            <p id="erreur-email" class="erreur-champ" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="champ-groupe">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="4" placeholder="Écrivez votre message ici..." required></textarea>
+            <p id="erreur-message" class="erreur-champ" role="alert" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="btn-principal btn-envoyer">Envoyer</button>
+          <p id="statut-contact" class="statut-contact cache" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied-page">
+    <p>Hanin Ben Ali — Licence Informatique de gestion, ESEN La Manouba (2026–2027)</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
