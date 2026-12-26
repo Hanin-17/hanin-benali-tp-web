@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertisseur d'unités</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="entete">
+        <h1>Convertisseur d'unités</h1>
+        <p>Longueur, masse et température — résultat instantané</p>
+        <nav aria-label="Navigation principale">
+            <a class="btn-retour" href="../index.html"> Retour à l'accueil</a>
+        </nav>
+    </header>
+
+    <main class="conteneur-principal">
+        <section class="carte-convertisseur" aria-labelledby="titre-convertisseur">
+            <h2 id="titre-convertisseur">Effectuer une conversion</h2>
+
+            <form id="form-convertisseur" novalidate>
+                <div class="champ-groupe">
+                    <label for="categorie">Catégorie</label>
+                    <select id="categorie" name="categorie">
+                        <option value="longueur">Longueur</option>
+                        <option value="masse">Masse</option>
+                        <option value="temperature">Température</option>
+                    </select>
+                </div>
+
+                <div class="champ-groupe">
+                    <label for="valeur">Valeur à convertir</label>
+                    <input
+                        type="text"
+                        id="valeur"
+                        name="valeur"
+                        inputmode="decimal"
+                        placeholder="Ex : 100 ou 12,5"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="ligne-unites">
+                    <div class="champ-groupe">
+                        <label for="unite-depart">Unité de départ</label>
+                        <select id="unite-depart" name="unite-depart">
+                            <option value="m">Mètre (m)</option>
+                            <option value="km">Kilomètre (km)</option>
+                            <option value="cm">Centimètre (cm)</option>
+                            <option value="mm">Millimètre (mm)</option>
+                            <option value="mi">Mile (mi)</option>
+                            <option value="ft">Pied (ft)</option>
+                            <option value="in">Pouce (in)</option>
+                        </select>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="btn-inverser"
+                        class="btn-inverser"
+                        aria-label="Inverser les unités de départ et d'arrivée"
+                        title="Inverser les unités"
+                    >⇄</button>
+
+                    <div class="champ-groupe">
+                        <label for="unite-arrivee">Unité d'arrivée</label>
+                        <select id="unite-arrivee" name="unite-arrivee">
+                            <option value="m">Mètre (m)</option>
+                            <option value="km" selected>Kilomètre (km)</option>
+                            <option value="cm">Centimètre (cm)</option>
+                            <option value="mm">Millimètre (mm)</option>
+                            <option value="mi">Mile (mi)</option>
+                            <option value="ft">Pied (ft)</option>
+                            <option value="in">Pouce (in)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="message-erreur" class="message-erreur" aria-live="polite"></p>
+
+                <output
+                    id="resultat"
+                    class="zone-resultat"
+                    for="valeur unite-depart unite-arrivee"
+                    aria-live="polite"
+                >Entrez une valeur pour voir le résultat.</output>
+
+                <div class="actions">
+                    <button type="button" id="btn-reinitialiser" class="btn-secondaire">
+                        Réinitialiser
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pied-de-page">
+        <p>TP Programmation Web — ESEN La Manouba (2026-2027)</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
