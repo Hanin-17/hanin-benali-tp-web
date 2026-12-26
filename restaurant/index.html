@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dar El Bahr — Restaurant méditerranéen</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="haut" class="entete">
+    <div class="barre-haut">
+      <div class="conteneur barre-haut-contenu">
+        <a class="btn-retour" href="../index.html">← Accueil des TP</a>
+        <span class="badge-demo">Site fictif — Projet web</span>
+      </div>
+    </div>
+
+    <div class="conteneur nav-conteneur">
+      <a class="logo" href="#haut">Dar El Bahr</a>
+
+      <button
+        type="button"
+        id="btn-menu"
+        class="btn-menu"
+        aria-expanded="false"
+        aria-controls="menu-nav"
+      >
+        Menu
+      </button>
+
+      <nav id="menu-nav" class="menu-nav" aria-label="Navigation principale">
+        <a href="#carte">La carte</a>
+        <a href="#apropos">À propos</a>
+        <a href="#horaires">Horaires</a>
+        <a href="#reservation">Réserver</a>
+      </nav>
+    </div>
+
+    <div class="conteneur hero">
+      <p class="hero-etiquette">Cuisine méditerranéenne &amp; tunisienne</p>
+      <h1>Des saveurs de saison, face à la mer</h1>
+      <p class="hero-sous-titre">
+        Poissons grillés, légumes du marché et pâtisseries maison préparés chaque jour
+        dans une ambiance chaleureuse et conviviale.
+      </p>
+      <div class="actions-hero">
+        <a class="btn-principal" href="#reservation">Réserver une table</a>
+        <a class="btn-contour" href="#carte">Découvrir la carte</a>
+      </div>
+      <ul class="hero-atouts" aria-label="Nos engagements">
+        <li>Produits locaux et frais</li>
+        <li>Options végétariennes</li>
+        <li>Terrasse ensoleillée</li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section id="carte" class="section-bloc" aria-labelledby="titre-carte">
+      <div class="conteneur">
+        <div class="entete-section">
+          <h2 id="titre-carte">La carte</h2>
+          <p class="intro-section">
+            Choisissez une catégorie ou affichez uniquement nos recettes végétariennes.
+          </p>
+        </div>
+<div class="signatures-bloc">
+          <h3 class="sous-titre-section">Nos incontournables en images</h3>
+          <div class="grille-signatures">
+            <article class="carte-signature">
+              <div class="signature-media">
+                <img src="images/brick.jpeg" alt="Brick dorée au thon et à l'œuf servie avec un quartier de citron" class="signature-img">
+              </div>
+              <div class="signature-corps">
+                <div class="plat-entete">
+                  <h4>Brick à l'œuf et au thon</h4>
+                  <span class="prix">8 DT</span>
+                </div>
+                <p class="plat-desc">Entrée croustillante au thon, œuf mollet, câpres et persil frais.</p>
+              </div>
+            </article>
+
+            <article class="carte-signature">
+              <div class="signature-media">
+                <img src="images/dorade.jpeg" alt="Dorade grillée au four avec romarin, citron et légumes rôtis" class="signature-img">
+              </div>
+              <div class="signature-corps">
+                <div class="plat-entete">
+                  <h4>Dorade grillée au four</h4>
+                  <span class="prix">26 DT</span>
+                </div>
+                <p class="plat-desc">Dorade entière marinée au romarin et citron, légumes de saison.</p>
+              </div>
+            </article>
+
+            <article class="carte-signature">
+              <div class="signature-media">
+                <img src="images/makroudh.jpeg" alt="Makroudh tièdes nappés de miel accompagnés de glace vanille" class="signature-img">
+              </div>
+              <div class="signature-corps">
+                <div class="plat-entete">
+                  <h4>Makroudh et glace miel</h4>
+                  <span class="prix">9 DT</span>
+                </div>
+                <p class="plat-desc">Pâtisserie tiède aux dattes et fleur d'oranger, boule vanille-miel.</p>
+              </div>
+            </article>
+
+            <article class="carte-signature">
+              <div class="signature-media">
+                <img src="images/the.jpeg" alt="Thé vert tunisien à la menthe fraîche et aux pignons de pin" class="signature-img">
+              </div>
+              <div class="signature-corps">
+                <div class="plat-entete">
+                  <h4>Thé aux pignons</h4>
+                  <span class="prix">5 DT</span>
+                </div>
+                <p class="plat-desc">Thé vert infusé à la menthe fraîche, servi avec des pignons grillés.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="barre-filtres">
+          <div class="filtres-categories" role="group" aria-label="Filtrer par catégorie">
+            <button type="button" class="btn-filtre actif" data-categorie="tous" aria-pressed="true">Tout</button>
+            <button type="button" class="btn-filtre" data-categorie="entrees" aria-pressed="false">Entrées</button>
+            <button type="button" class="btn-filtre" data-categorie="plats" aria-pressed="false">Plats</button>
+            <button type="button" class="btn-filtre" data-categorie="desserts" aria-pressed="false">Desserts</button>
+            <button type="button" class="btn-filtre" data-categorie="boissons" aria-pressed="false">Boissons</button>
+          </div>
+
+          <label class="filtre-vege" for="filtre-vege">
+            <input type="checkbox" id="filtre-vege">
+            <span>Végétarien uniquement</span>
+          </label>
+        </div>
+
+        <p id="compteur-plats" class="compteur-plats" aria-live="polite">12 articles affichés</p>
+
+        <div class="grille-carte">
+          <!-- Entrées -->
+          <article class="carte-plat" data-categorie="entrees" data-vegetarien="false">
+            <div class="plat-entete">
+              <h3>Brick à l'œuf et au thon</h3>
+              <span class="prix">8 DT</span>
+            </div>
+            <p class="plat-desc">Feuille croustillante dorée à la poêle, thon, œuf mollet, câpres et persil frais.</p>
+            <div class="plat-tags">
+              <span class="tag-cat">Entrée</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="entrees" data-vegetarien="true">
+            <div class="plat-entete">
+              <h3>Salade méchouia</h3>
+              <span class="prix">7 DT</span>
+            </div>
+            <p class="plat-desc">Poivrons et tomates grillés au feu doux, huile d'olive vierge extra, ail et olives.</p>
+            <div class="plat-tags">
+              <span class="tag-cat">Entrée</span>
+              <span class="badge-vege">Végétarien</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="entrees" data-vegetarien="true">
+            <div class="plat-entete">
+              <h3>Trio de mezzés méditerranéens</h3>
+              <span class="prix">12 DT</span>
+            </div>
+            <p class="plat-desc">Houmous au citron, caviar d'aubergines et salade fraîche, servis avec pain chaud.</p>
+            <div class="plat-tags">
+              <span class="tag-cat">Entrée</span>
+              <span class="badge-vege">Végétarien</span>
+            </div>
+          </article>
+
+          <!-- Plats -->
+          <article class="carte-plat" data-categorie="plats" data-vegetarien="false">
+            <div class="plat-entete">
+              <h3>Dorade grillée au four</h3>
+              <span class="prix">26 DT</span>
+            </div>
+            <p class="plat-desc">Dorade entière marinée au romarin et au citron, accompagnée de légumes rôtis.</p>
+            <div class="plat-tags">
+              <span class="tag-cat">Plat</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="plats" data-vegetarien="true">
+            <div class="plat-entete">
+              <h3>Couscous aux légumes de saison</h3>
+              <span class="prix">19 DT</span>
+            </div>
+            <p class="plat-desc">Semoule fine travaillée à la vapeur, pois chiches, courge, navets et bouillon parfumé.</p>
+            <div class="plat-tags">
+              <span class="tag-cat">Plat</span>
+              <span class="badge-vege">Végétarien</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="plats" data-vegetarien="false">
+            <div class="plat-entete">
+              <h3>Tagliatelles aux fruits de mer</h3>
+              <span class="prix">24 DT</span>
+            </div>
+            <p class="plat-desc">Pâtes fraîches, calamars, crevettes sautées à l'ail, tomates cerises et basilic.</p>
+            <div class="plat-tags">
+              <span class="tag-cat">Plat</span>
+            </div>
+          </article>
+
+          <!-- Desserts -->
+          <article class="carte-plat" data-categorie="desserts" data-vegetarien="true">
+            <div class="plat-entete">
+              <h3>Makroudh tiède et glace miel</h3>
+              <span class="prix">9 DT</span>
+            </div>
+            <p class="plat-desc">Pâtisserie traditionnelle aux dattes parfumée à la fleur d'oranger, boule de glace vanille-miel.</p>
+            <div class="plat-tags">
+              <span class="tag-cat">Dessert</span>
+              <span class="badge-vege">Végétarien</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="desserts" data-vegetarien="true">
+            <div class="plat-entete">
+              <h3>Tartelette au citron meringuée</h3>
+              <span class="prix">10 DT</span>
+            </div>
+            <p class="plat-desc">Pâte sablée croquante, crème citronnée acidulée et meringue légèrement dorée.</p>
+            <div class="plat-tags">
+              <span class="tag-cat">Dessert</span>
+              <span class="badge-vege">Végétarien</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="desserts" data-vegetarien="true">
+            <div class="plat-entete">
+              <h3>Salade de fruits frais à la menthe</h3>
+              <span class="prix">8 DT</span>
+            </div>
+            <p class="plat-desc">Fruits de saison découpés minute, sirop léger à l'eau de fleur d'oranger et menthe.</p>
+            <div class="plat-tags">
+              <span class="tag-cat">Dessert</span>
+              <span class="badge-vege">Végétarien</span>
+            </div>
+          </article>
+
+          <!-- Boissons -->
+          <article class="carte-plat" data-categorie="boissons" data-vegetarien="true">
+            <div class="plat-entete">
+              <h3>Thé aux pignons et menthe fraîche</h3>
+              <span class="prix">5 DT</span>
+            </div>
+            <p class="plat-desc">Thé vert infusé à la menthe, servi brûlant avec des pignons de pin grillés.</p>
+            <div class="plat-tags">
+              <span class="tag-cat">Boisson</span>
+              <span class="badge-vege">Végétarien</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="boissons" data-vegetarien="true">
+            <div class="plat-entete">
+              <h3>Citronnade maison</h3>
+              <span class="prix">6 DT</span>
+            </div>
+            <p class="plat-desc">Citrons pressés du jour, eau fraîche et touche de feuilles de menthe.</p>
+            <div class="plat-tags">
+              <span class="tag-cat">Boisson</span>
+              <span class="badge-vege">Végétarien</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="boissons" data-vegetarien="true">
+            <div class="plat-entete">
+              <h3>Café turc parfumé</h3>
+              <span class="prix">4 DT</span>
+            </div>
+            <p class="plat-desc">Mouture fine préparée lentement, légère note de fleur d'oranger sur demande.</p>
+            <div class="plat-tags">
+              <span class="tag-cat">Boisson</span>
+              <span class="badge-vege">Végétarien</span>
+            </div>
+          </article>
+        </div>
+
+        <p id="aucun-plat" class="aucun-plat cache">
+          Aucun article ne correspond aux filtres sélectionnés.
+        </p>
+      </div>
+    </section>
+
+    <!-- À propos -->
+    <section id="apropos" class="section-bloc section-alt" aria-labelledby="titre-apropos">
+      <div class="conteneur">
+        <div class="entete-section">
+          <h2 id="titre-apropos">Notre esprit</h2>
+          <p class="intro-section">
+            Né d'une passion pour la cuisine côtière, Dar El Bahr réunit simplicité,
+            produits locaux et sens du partage autour d'une carte volontairement courte.
+          </p>
+        </div>
+
+        <div class="grille-atouts">
+          <article class="carte-atout">
+            <h3>Arrivage du jour</h3>
+            <p>Nos poissons et légumes proviennent chaque matin de circuits courts et de petits producteurs locaux.</p>
+          </article>
+          <article class="carte-atout">
+            <h3>Préparations maison</h3>
+            <p>Sauces, pains, desserts et citronnades sont cuisinés sur place au fil des saisons.</p>
+          </article>
+          <article class="carte-atout">
+            <h3>Accueil convivial</h3>
+            <p>Salle lumineuse et terrasse ombragée pour vos déjeuners en famille ou dîners entre amis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horaires & Coordonnées -->
+    <section id="horaires" class="section-bloc" aria-labelledby="titre-horaires">
+      <div class="conteneur">
+        <h2 id="titre-horaires">Horaires &amp; informations pratiques</h2>
+
+        <div class="grille-infos">
+          <div class="bloc-info">
+            <table class="table-horaires">
+              <caption>Horaires d'ouverture (service midi et soir)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Jour</th>
+                  <th scope="col">Horaires</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Lundi</th>
+                  <td>Fermé</td>
+                </tr>
+                <tr>
+                  <th scope="row">Mardi – Jeudi</th>
+                  <td>12h00 – 15h00 / 19h00 – 22h30</td>
+                </tr>
+                <tr>
+                  <th scope="row">Vendredi – Samedi</th>
+                  <td>12h00 – 15h30 / 19h00 – 23h30</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dimanche</th>
+                  <td>12h00 – 16h00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <address class="bloc-info bloc-adresse">
+            <h3>Nous trouver </h3>
+            <p><strong>Adresse :</strong> 12 Avenue de la Corniche, 5170 Ville Côtière, Tunisie</p>
+            <p><strong>Téléphone :</strong> +216 00 000 000</p>
+            <p><strong>Email :</strong> contact@darelbahr-exemple.tn</p>
+            <p class="note-demo">
+        
+            </p>
+          </address>
+        </div>
+      </div>
+    </section>
+
+    <!-- Réservation -->
+    <section id="reservation" class="section-bloc section-alt" aria-labelledby="titre-reservation">
+      <div class="conteneur conteneur-etroit">
+        <div class="entete-section">
+          <h2 id="titre-reservation">Réserver une table</h2>
+          <p class="intro-section">
+            Complétez ce formulaire pour simuler une demande de réservation (aucune réservation réelle n'est transmise).
+          </p>
+        </div>
+
+        <form id="form-reservation" class="form-reservation" novalidate>
+          <div class="ligne-form">
+            <div class="champ-groupe">
+              <label for="res-nom">Nom complet</label>
+              <input type="text" id="res-nom" name="nom" autocomplete="name" placeholder="Ex. : Youssef Trabelsi" required>
+              <p id="erreur-nom" class="erreur-champ" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="champ-groupe">
+              <label for="res-email">Adresse email</label>
+              <input type="email" id="res-email" name="email" autocomplete="email" placeholder="Ex. : nom@exemple.com" required>
+              <p id="erreur-email" class="erreur-champ" role="alert" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="ligne-form ligne-triple">
+            <div class="champ-groupe">
+              <label for="res-date">Date</label>
+              <input type="date" id="res-date" name="date" required>
+              <p id="erreur-date" class="erreur-champ" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="champ-groupe">
+              <label for="res-heure">Créneau horaire</label>
+              <select id="res-heure" name="heure" required>
+                <option value="">-- Choisir --</option>
+                <option value="12:00">12:00 (midi)</option>
+                <option value="12:30">12:30 (midi)</option>
+                <option value="13:00">13:00 (midi)</option>
+                <option value="13:30">13:30 (midi)</option>
+                <option value="19:00">19:00 (soir)</option>
+                <option value="19:30">19:30 (soir)</option>
+                <option value="20:00">20:00 (soir)</option>
+                <option value="20:30">20:30 (soir)</option>
+                <option value="21:00">21:00 (soir)</option>
+              </select>
+              <p id="erreur-heure" class="erreur-champ" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="champ-groupe">
+              <label for="res-personnes">Personnes (1–12)</label>
+              <input type="number" id="res-personnes" name="personnes" min="1" max="12" value="2" required>
+              <p id="erreur-personnes" class="erreur-champ" role="alert" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="champ-groupe">
+            <label for="res-notes">Remarques ou allergies (optionnel)</label>
+            <textarea id="res-notes" name="notes" rows="3" placeholder="Ex. : table en terrasse, allergie aux fruits à coque..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-principal btn-reserver">Confirmer la demande</button>
+          <div id="statut-reservation" class="statut-reservation cache" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied-page">
+    <div class="conteneur pied-contenu">
+      <div class="pied-infos">
+        <p><strong>Dar El Bahr</strong> (restaurant fictif) — 12 Avenue de la Corniche, 5170 Ville Côtière, Tunisie</p>
+        <p>Mar–Jeu : 12h00–15h00 / 19h00–22h30 • Ven–Sam : 12h00–15h30 / 19h00–23h30 • Dim : 12h00–16h00 • Lun : Fermé</p>
+        <p>Tél. : +216 00 000 000 • Email : contact@darelbahr-exemple.tn</p>
+      </div>
+      <div class="liens-pied">
+        <a href="#haut">Haut de page ↑</a>
+        <a href="../index.html">Accueil des TP</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
