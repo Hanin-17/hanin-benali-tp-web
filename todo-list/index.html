@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma To-Do List de la semaine</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <h1><span aria-hidden="true">🌸</span> Ma To-Do List <span aria-hidden="true">🌸</span></h1>
+    <p>Organise ta semaine, un objectif et un sourire à la fois</p>
+    <nav aria-label="Navigation principale">
+      <a class="btn-retour" href="../index.html">← Retour à l'accueil</a>
+    </nav>
+  </header>
+
+  <main class="conteneur-principal">
+    <section class="carte-citation" aria-label="Citation encourageante">
+      <figure class="citation-bloc">
+        <blockquote id="texte-citation" class="texte-citation">
+          Chaque petit pas compte : avance à ton rythme, tu es capable de grandes choses.
+        </blockquote>
+        <figcaption class="pied-citation">
+          <span id="auteur-citation" class="auteur-citation">— Doux rappel</span>
+          <button type="button" id="btn-nouvelle-citation" class="btn-citation">
+            <span aria-hidden="true">✨</span> Autre citation
+          </button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="carte-todo" aria-labelledby="titre-todo">
+      <h2 id="titre-todo"><span aria-hidden="true">🗓️</span> Mon planning de la semaine</h2>
+
+      <div class="grille-jours" role="group" aria-label="Choisir le jour de la semaine">
+        <button type="button" class="btn-jour" data-jour="lundi" aria-pressed="false">
+          <span class="nom-jour">Lundi</span>
+          <span class="badge-jour" aria-hidden="true">0</span>
+        </button>
+        <button type="button" class="btn-jour" data-jour="mardi" aria-pressed="false">
+          <span class="nom-jour">Mardi</span>
+          <span class="badge-jour" aria-hidden="true">0</span>
+        </button>
+        <button type="button" class="btn-jour" data-jour="mercredi" aria-pressed="false">
+          <span class="nom-jour">Mercredi</span>
+          <span class="badge-jour" aria-hidden="true">0</span>
+        </button>
+        <button type="button" class="btn-jour" data-jour="jeudi" aria-pressed="false">
+          <span class="nom-jour">Jeudi</span>
+          <span class="badge-jour" aria-hidden="true">0</span>
+        </button>
+        <button type="button" class="btn-jour" data-jour="vendredi" aria-pressed="false">
+          <span class="nom-jour">Vendredi</span>
+          <span class="badge-jour" aria-hidden="true">0</span>
+        </button>
+        <button type="button" class="btn-jour" data-jour="samedi" aria-pressed="false">
+          <span class="nom-jour">Samedi</span>
+          <span class="badge-jour" aria-hidden="true">0</span>
+        </button>
+        <button type="button" class="btn-jour" data-jour="dimanche" aria-pressed="false">
+          <span class="nom-jour">Dimanche</span>
+          <span class="badge-jour" aria-hidden="true">0</span>
+        </button>
+      </div>
+
+      <h3 id="titre-jour-actif" class="titre-jour-actif">Lundi</h3>
+
+      <div class="bloc-objectif">
+        <label for="champ-objectif" class="label-objectif">
+          <span aria-hidden="true">🎯</span> Objectif du jour
+        </label>
+        <form id="form-objectif" class="form-objectif">
+          <input
+            type="text"
+            id="champ-objectif"
+            name="objectif"
+            placeholder="Ex. : Terminer mon TP et réviser 1 heure"
+            autocomplete="off"
+            maxlength="140"
+          >
+          <button type="submit" class="btn-objectif">Enregistrer</button>
+        </form>
+        <p id="resume-objectif" class="resume-objectif cache"></p>
+        <p id="statut-objectif" class="statut-objectif" role="status" aria-live="polite"></p>
+      </div>
+
+      <h4 class="sous-titre-taches"><span aria-hidden="true">🎀</span> Mes tâches du jour</h4>
+
+      <form id="form-tache" class="form-tache" novalidate>
+        <div class="champ-ligne">
+          <label for="champ-tache" class="sr-only">Nouvelle tâche</label>
+          <input
+            type="text"
+            id="champ-tache"
+            name="tache"
+            placeholder="Ex. : Réviser le TP de programmation web"
+            autocomplete="off"
+            maxlength="120"
+            required
+          >
+          <button type="submit" class="btn-ajouter">
+            Ajouter <span aria-hidden="true">💗</span>
+          </button>
+        </div>
+        <p id="message-erreur" class="message-erreur" role="alert" aria-live="polite"></p>
+      </form>
+
+      <p id="message-bravo" class="message-bravo cache" role="status" aria-live="polite"></p>
+
+      <div class="barre-controles">
+        <div class="filtres" role="group" aria-label="Filtrer les tâches">
+          <button type="button" class="btn-filtre actif" data-filtre="toutes" aria-pressed="true">Toutes</button>
+          <button type="button" class="btn-filtre" data-filtre="actives" aria-pressed="false">À faire</button>
+          <button type="button" class="btn-filtre" data-filtre="terminees" aria-pressed="false">Terminées</button>
+        </div>
+        <p id="compteur-taches" class="compteur" aria-live="polite">0 tâche restante</p>
+      </div>
+
+      <ul id="liste-taches" class="liste-taches" aria-label="Liste des tâches du jour"></ul>
+
+      <p id="message-vide" class="message-vide">Aucune tâche à afficher pour le moment.</p>
+
+      <div class="pied-carte">
+        <button type="button" id="btn-effacer-terminees" class="btn-secondaire" disabled>
+          Supprimer les tâches terminées du jour
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied-page">
+    <p>Hanin Ben Ali — BIS, ESEN La Manouba (2026-2027) <span aria-hidden="true">🌷</span></p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

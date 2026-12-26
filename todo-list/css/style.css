@@ -1,0 +1,584 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #fff0f6;
+  /* Motif pois pastel en pur CSS */
+  background-image:
+    radial-gradient(#f9a8d4 1.6px, transparent 1.6px),
+    radial-gradient(#fbcfe8 1.6px, #fff0f6 1.6px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+  color: #3b0724;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cache {
+  display: none;
+}
+
+.entete {
+  background-color: #be185d;
+  /* Motif fines rayures diagonales par-dessus le dégradé rose framboise */
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.08) 0,
+      rgba(255, 255, 255, 0.08) 12px,
+      transparent 12px,
+      transparent 24px
+    ),
+    linear-gradient(135deg, #831843 0%, #9d174d 50%, #be185d 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 2rem 1rem 1.6rem;
+  border-bottom: 4px solid #f9a8d4;
+}
+
+.entete h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.95rem;
+  letter-spacing: 0.01em;
+}
+
+.entete p {
+  margin: 0 0 1rem;
+  color: #fce7f3;
+}
+
+.btn-retour {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none;
+  border: 1.5px solid #ffffff;
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-retour:hover {
+  background-color: #ffffff;
+  color: #9d174d;
+}
+
+.conteneur-principal {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Carte de citation encourageante */
+.carte-citation {
+  position: relative;
+  overflow: hidden;
+  background-color: #fff5f8;
+  background-image: radial-gradient(#fbcfe8 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1.5px solid #f9a8d4;
+  border-left: 6px solid #db2777;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 6px 18px rgba(190, 24, 93, 0.08);
+}
+
+.carte-citation::after {
+  content: "🌸";
+  position: absolute;
+  right: 0.8rem;
+  top: 0.35rem;
+  font-size: 2.1rem;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.citation-bloc {
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.texte-citation {
+  margin: 0 0 0.75rem;
+  padding-right: 2.2rem;
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 500;
+  color: #500724;
+}
+
+.pied-citation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.auteur-citation {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #831843;
+}
+
+.btn-citation {
+  background-color: #ffffff;
+  color: #9d174d;
+  border: 1px solid #f472b6;
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-citation:hover {
+  background-color: #be185d;
+  color: #ffffff;
+  border-color: #be185d;
+}
+
+/* Carte principale */
+.carte-todo {
+  background-color: #ffffff;
+  border: 2px dashed #f9a8d4;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(190, 24, 93, 0.1);
+}
+
+.carte-todo h2 {
+  margin: 0 0 1rem;
+  font-size: 1.3rem;
+  color: #831843;
+}
+
+/* Sélecteur des jours de la semaine */
+.grille-jours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1.5px solid #fce7f3;
+}
+
+.btn-jour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #fff5f8;
+  color: #831843;
+  border: 1.5px solid #f5c2d9;
+  border-radius: 999px;
+  padding: 0.4rem 0.72rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-jour:hover {
+  background-color: #fce7f3;
+  border-color: #f472b6;
+}
+
+.btn-jour.actif {
+  background-color: #be185d;
+  color: #ffffff;
+  border-color: #be185d;
+}
+
+.badge-jour {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background-color: #fce7f3;
+  color: #831843;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.btn-jour.actif .badge-jour {
+  background-color: #ffffff;
+  color: #9d174d;
+}
+
+/* Titre du jour sélectionné */
+.titre-jour-actif {
+  margin: 0 0 0.85rem;
+  font-size: 1.25rem;
+  color: #9d174d;
+}
+
+/* Bloc objectif du jour */
+.bloc-objectif {
+  background-color: #fff5f8;
+  border: 1.5px solid #f9a8d4;
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.label-objectif {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #831843;
+}
+
+.form-objectif {
+  display: flex;
+  gap: 0.6rem;
+}
+
+#champ-objectif {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.95rem;
+  border: 1.5px solid #f5c2d9;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #3b0724;
+}
+
+#champ-objectif::placeholder {
+  color: #9d5c78;
+}
+
+.btn-objectif {
+  background-color: #9d174d;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.05rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.btn-objectif:hover {
+  background-color: #831843;
+}
+
+.resume-objectif {
+  margin: 0.7rem 0 0;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  background-color: #fce7f3;
+  border-left: 4px solid #be185d;
+  color: #500724;
+  font-size: 0.94rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.statut-objectif {
+  margin: 0.35rem 0 0;
+  min-height: 1.15rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #9d174d;
+}
+
+/* Tâches du jour */
+.sous-titre-taches {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  color: #831843;
+}
+
+.form-tache {
+  margin-bottom: 0.9rem;
+}
+
+.champ-ligne {
+  display: flex;
+  gap: 0.6rem;
+}
+
+#champ-tache {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.95rem;
+  font-size: 1rem;
+  border: 1.5px solid #f5c2d9;
+  border-radius: 10px;
+  background-color: #fffafd;
+  color: #3b0724;
+}
+
+#champ-tache::placeholder {
+  color: #9d5c78;
+}
+
+.btn-ajouter {
+  background-color: #be185d;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-ajouter:hover {
+  background-color: #9d174d;
+  transform: translateY(-1px);
+}
+
+.message-erreur {
+  margin: 0.45rem 0 0;
+  min-height: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #9f1239;
+}
+
+.message-bravo {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  background-color: #fce7f3;
+  border: 1px solid #f9a8d4;
+  color: #831843;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.barre-controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1.5px solid #fce7f3;
+  margin-bottom: 1rem;
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.btn-filtre {
+  background-color: #fff5f8;
+  color: #831843;
+  border: 1px solid #f5c2d9;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-filtre:hover {
+  background-color: #fce7f3;
+}
+
+.btn-filtre.actif {
+  background-color: #be185d;
+  color: #ffffff;
+  border-color: #be185d;
+}
+
+.compteur {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #701a45;
+  font-weight: 600;
+}
+
+.liste-taches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.item-tache {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #f5c2d9;
+  border-radius: 12px;
+  background-color: #fff9fb;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.item-tache.terminee {
+  background-color: #fdf2f8;
+  border-color: #fbcfe8;
+}
+
+.libelle-tache {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.case-tache {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: #db2777;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.texte-tache {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.item-tache.terminee .texte-tache {
+  text-decoration: line-through;
+  color: #7a3e5a;
+}
+
+.btn-supprimer {
+  background-color: #ffffff;
+  color: #9f1239;
+  border: 1px solid #fda4af;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-supprimer:hover {
+  background-color: #9f1239;
+  color: #ffffff;
+  border-color: #9f1239;
+}
+
+.message-vide {
+  text-align: center;
+  color: #701a45;
+  padding: 1.5rem 0.5rem;
+  margin: 0;
+}
+
+.pied-carte {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1.5px solid #fce7f3;
+  text-align: right;
+}
+
+.btn-secondaire {
+  background-color: #fff5f8;
+  color: #831843;
+  border: 1px solid #f5c2d9;
+  border-radius: 10px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-secondaire:hover:not(:disabled) {
+  background-color: #fce7f3;
+}
+
+.btn-secondaire:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid #9d174d;
+  outline-offset: 2px;
+}
+
+.btn-retour:focus-visible {
+  outline-color: #ffffff;
+}
+
+.pied-page {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #701a45;
+  font-weight: 500;
+}
+
+@media (max-width: 520px) {
+  .form-objectif,
+  .champ-ligne {
+    flex-direction: column;
+  }
+
+  .btn-objectif,
+  .btn-ajouter {
+    width: 100%;
+  }
+
+  .barre-controles,
+  .pied-citation {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pied-carte {
+    text-align: center;
+  }
+
+  .btn-secondaire {
+    width: 100%;
+  }
+}
